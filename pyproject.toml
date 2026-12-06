@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apms"
+version = "1.0.0"
+description = "Autonomous multi-agent portfolio management for 50 client accounts with hard compliance invariants"
+readme = "README.md"
+requires-python = ">=3.12"
+# The system itself uses the Python standard library only: no runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+# pinned with hashes in requirements-dev.txt (pip-compile --generate-hashes)
+dev = ["pytest==8.3.4", "hypothesis==6.122.3"]
+
+[project.scripts]
+apms = "apms.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q -p no:cacheprovider"
